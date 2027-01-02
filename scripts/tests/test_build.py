@@ -1231,7 +1231,7 @@ class BuildOptionTests(unittest.TestCase):
             listed = build._collect_all_wake_words(kconfig)
         self.assertEqual(
             [item["model"] for item in listed[:2]],
-            ["xzwake_small", "xzwake_tiny"],
+            ["xzwake_tiny", "xzwake_small"],
         )
         self.assertEqual(listed[2]["model"], "wn9s_hello")
 
@@ -2079,14 +2079,14 @@ class CliTests(unittest.TestCase):
             json.loads(output.getvalue()),
             [
                 {
-                    "model": "xzwake_small",
-                    "phrase": "XiaozhiWake (Small)",
-                    "targets": ["esp32s3", "esp32p4", "esp32s31"],
-                },
-                {
                     "model": "xzwake_tiny",
                     "phrase": "XiaozhiWake (Tiny)",
                     "targets": list(build._WAKE_WORD_TARGETS),
+                },
+                {
+                    "model": "xzwake_small",
+                    "phrase": "XiaozhiWake (Small)",
+                    "targets": ["esp32s3", "esp32p4", "esp32s31"],
                 },
                 *wake_words,
             ],

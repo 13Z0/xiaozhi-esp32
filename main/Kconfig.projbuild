@@ -1042,21 +1042,20 @@ endchoice
 choice XIAOZHI_WAKE_MODEL
     prompt "XiaozhiWake Model Size"
     depends on USE_XIAOZHI_WAKE
-    default XIAOZHI_WAKE_MODEL_SMALL if (IDF_TARGET_ESP32S3 || IDF_TARGET_ESP32P4 || IDF_TARGET_ESP32S31) && SPIRAM
     default XIAOZHI_WAKE_MODEL_TINY
     help
         Choose which pretrained XiaozhiWake .xzwk model to package into default assets.
 
     config XIAOZHI_WAKE_MODEL_TINY
-        bool "Tiny (164 KB, all targets)"
+        bool "Tiny (160 KB, recommended default, all targets)"
         help
-            Lightweight model suitable for all supported targets including no-PSRAM chips (ESP32-C3/C5/C6).
+            Recommended default model for all supported targets including no-PSRAM chips (ESP32-C3/C5/C6/S3/P4).
 
     config XIAOZHI_WAKE_MODEL_SMALL
-        bool "Small (510 KB, higher accuracy, requires PSRAM)"
+        bool "Small (499 KB, far-field / noisy, requires PSRAM)"
         depends on (IDF_TARGET_ESP32S3 || IDF_TARGET_ESP32P4 || IDF_TARGET_ESP32S31) && SPIRAM
         help
-            Higher-accuracy model for PSRAM targets (ESP32-S3, ESP32-P4, ESP32-S31).
+            Optional larger model for PSRAM targets in noisy or 3 m+ far-field environments (ESP32-S3, ESP32-P4, ESP32-S31).
 endchoice
 
 config CUSTOM_WAKE_WORD

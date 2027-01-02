@@ -36,17 +36,17 @@ _WAKE_WORD_TARGETS = (
 )
 _WAKE_WORD_MODEL_PATTERN = re.compile(r"^wn(?:9[sl]?|10)_[a-z0-9_]+$")
 _XIAOZHI_WAKE_MODELS: dict[str, dict[str, object]] = {
-    "xzwake_small": {
-        "model": "xzwake_small",
-        "phrase": "XiaozhiWake (Small)",
-        "targets": ["esp32s3", "esp32p4", "esp32s31"],
-        "symbol": "CONFIG_XIAOZHI_WAKE_MODEL_SMALL",
-    },
     "xzwake_tiny": {
         "model": "xzwake_tiny",
         "phrase": "XiaozhiWake (Tiny)",
         "targets": list(_WAKE_WORD_TARGETS),
         "symbol": "CONFIG_XIAOZHI_WAKE_MODEL_TINY",
+    },
+    "xzwake_small": {
+        "model": "xzwake_small",
+        "phrase": "XiaozhiWake (Small)",
+        "targets": ["esp32s3", "esp32p4", "esp32s31"],
+        "symbol": "CONFIG_XIAOZHI_WAKE_MODEL_SMALL",
     },
 }
 _ESP_SR_KCONFIG = Path(
